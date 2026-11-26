@@ -22,7 +22,7 @@ Food journaling connects to my daily life and is something I am interested in. I
 
 ## Proposed tech stack
 
-- **Frontend:** React and TypeScript
+- **Frontend:** HTML, CSS, and JavaScript
 - **Backend:** Node.js and Express
 - **Database:** PostgreSQL
 - **Testing:** Vitest and a small number of end-to-end tests
