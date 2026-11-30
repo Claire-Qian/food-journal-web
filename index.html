@@ -11,28 +11,34 @@
       <h1>Food Journal</h1>
       <p>Welcome to your food journal.</p>
       <h2>AsianFood</h2>
-      <img src="meal.JPG" alt="A plate of AsianFood" width="300">
+      <img src="meal.JPG" alt="A plate of AsianFood" width="300" />
       <p>Date: 30 November 2026</p>
-<p>Restaurant: Mama Z Filipino Kitchen</p>
-<p>Rating: 4 out of 5</p>
-<p>Notes: I enjoyed this meal.</p>
-<h2>Add a meal</h2>
+      <p>Restaurant: Mama Z Filipino Kitchen</p>
+      <p>Rating: 4 out of 5</p>
+      <p>Notes: I enjoyed this meal.</p>
 
-<form id="meal-form">
-  <label for="meal-name">Meal name:</label>
-  <input id="meal-name" name="meal-name" type="text" required>
-<label for="meal-date">Date:</label>
-<input id="meal-date" name="meal-date" type="date" required>
-<label for="restaurant">Restaurant name:</label>
-<input id="restaurant" name="restaurant" type="text">
-<label for="rating">Rating:</label>
-<input id="rating" name="rating" type="number" min="1" max="5">
-<label for="notes">Notes:</label>
-<textarea id="notes" name="notes"></textarea>  
-<button type="submit">Save</button>
-</form>
-<h2>My meals</h2>
-<ul id="meal-list"></ul>
+      <h2>Add a meal</h2>
+      <form id="meal-form">
+        <label for="meal-name">Meal name:</label>
+        <input id="meal-name" name="meal-name" type="text" required />
+
+        <label for="meal-date">Date:</label>
+        <input id="meal-date" name="meal-date" type="date" required />
+
+        <label for="restaurant">Restaurant name:</label>
+        <input id="restaurant" name="restaurant" type="text" />
+
+        <label for="rating">Rating:</label>
+        <input id="rating" name="rating" type="number" min="1" max="5" />
+
+        <label for="notes">Notes:</label>
+        <textarea id="notes" name="notes"></textarea>
+
+        <button type="submit">Save</button>
+      </form>
+
+      <h2>My meals</h2>
+      <ul id="meal-list"></ul>
     </main>
     <script src="script.js"></script>
   </body>

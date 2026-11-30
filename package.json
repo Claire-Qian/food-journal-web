@@ -1,0 +1,10 @@
+{
+  "name": "food-journal-web",
+  "private": true,
+  "scripts": {
+    "format": "prettier --write index.html script.js"
+  },
+  "devDependencies": {
+    "prettier": "^3.0.0"
+  }
+}

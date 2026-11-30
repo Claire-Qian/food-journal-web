@@ -1,12 +1,21 @@
 console.log("JavaScript is connected");
 const form = document.getElementById("meal-form");
-
 let meals = JSON.parse(localStorage.getItem("meals")) || [];
 const mealList = document.getElementById("meal-list");
 
 meals.forEach(function (meal, index) {
   const savedMeal = document.createElement("li");
-  savedMeal.textContent = meal.name + " - " + meal.date + " - " + meal.restaurant + " - Rating: " + meal.rating + " - " + meal.notes;
+  savedMeal.textContent =
+    meal.name +
+    " - " +
+    meal.date +
+    " - " +
+    meal.restaurant +
+    " - Rating: " +
+    meal.rating +
+    " - " +
+    meal.notes;
+
   const deleteButton = document.createElement("button");
   deleteButton.textContent = "Delete";
   deleteButton.addEventListener("click", function () {
@@ -14,27 +23,43 @@ meals.forEach(function (meal, index) {
     localStorage.setItem("meals", JSON.stringify(meals));
     location.reload();
   });
+
   savedMeal.appendChild(deleteButton);
   mealList.appendChild(savedMeal);
 });
 
 form.addEventListener("submit", function (event) {
   event.preventDefault();
- const mealName = document.getElementById("meal-name").value;
-console.log(mealName);
-const mealDate = document.getElementById("meal-date").value;
-const mealList = document.getElementById("meal-list");
-const newMeal = document.createElement("li");
-const restaurant = document.getElementById("restaurant").value;
-const rating = document.getElementById("rating").value;
-const notes = document.getElementById("notes").value;
 
-const meal = { name: mealName, date: mealDate, restaurant: restaurant, rating: rating, notes: notes };
-meals.push(meal);
-localStorage.setItem("meals", JSON.stringify(meals));
+  const mealName = document.getElementById("meal-name").value;
+  console.log(mealName);
+  const mealDate = document.getElementById("meal-date").value;
+  const mealList = document.getElementById("meal-list");
+  const newMeal = document.createElement("li");
+  const restaurant = document.getElementById("restaurant").value;
+  const rating = document.getElementById("rating").value;
+  const notes = document.getElementById("notes").value;
+  const meal = {
+    name: mealName,
+    date: mealDate,
+    restaurant: restaurant,
+    rating: rating,
+    notes: notes,
+  };
 
-newMeal.textContent = mealName + " - " + mealDate + " - " + restaurant + " - Rating: " + rating + " - " + notes;
-mealList.appendChild(newMeal);
-form.reset();
-location.reload();
+  meals.push(meal);
+  localStorage.setItem("meals", JSON.stringify(meals));
+  newMeal.textContent =
+    mealName +
+    " - " +
+    mealDate +
+    " - " +
+    restaurant +
+    " - Rating: " +
+    rating +
+    " - " +
+    notes;
+  mealList.appendChild(newMeal);
+  form.reset();
+  location.reload();
 });
