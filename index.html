@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Food Journal</title>
   </head>
+
   <body>
     <main>
       <h1>Food Journal</h1>
@@ -17,7 +18,7 @@
 <p>Notes: I enjoyed this meal.</p>
 <h2>Add a meal</h2>
 
-<form>
+<form id="meal-form">
   <label for="meal-name">Meal name:</label>
   <input id="meal-name" name="meal-name" type="text">
 <label for="meal-date">Date:</label>
@@ -30,6 +31,9 @@
 <textarea id="notes" name="notes"></textarea>  
 <button type="submit">Save</button>
 </form>
+<h2>My meals</h2>
+<ul id="meal-list"></ul>
     </main>
+    <script src="script.js"></script>
   </body>
 </html>
