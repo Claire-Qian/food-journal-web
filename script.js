@@ -44,6 +44,8 @@ if (meal.notes) {
 const editButton = document.createElement("button");
 editButton.textContent = "Edit";
 editButton.addEventListener("click", function () {
+    document.querySelector("#meal-form button").textContent = "Update";
+    document.getElementById("cancel-edit").hidden = false;
     editingIndex = index;
   document.getElementById("meal-name").value = meal.name;
   document.getElementById("meal-date").value = meal.date;
@@ -94,4 +96,12 @@ form.addEventListener("submit", function (event) {
   mealList.appendChild(newMeal);
   form.reset();
   location.reload();
+});
+const cancelButton = document.getElementById("cancel-edit");
+
+cancelButton.addEventListener("click", function () {
+  editingIndex = null;
+  form.reset();
+  document.querySelector("#meal-form button").textContent = "Save";
+  cancelButton.hidden = true;
 });
