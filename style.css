@@ -1,0 +1,16 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 40px;
+}
+label {
+  display: block;
+  margin-top: 12px;
+}
+
+input,
+textarea {
+  display: block;
+}
+button {
+  margin-top: 12px;
+}

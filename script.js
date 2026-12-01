@@ -9,30 +9,27 @@ const emptyMessage = document.getElementById("empty-message");
 if (meals.length > 0) {
   emptyMessage.hidden = true;
 }
-
+meals.sort(function (a, b) {
+  return b.date.localeCompare(a.date);
+});
 meals.forEach(function (meal, index) {
   const savedMeal = document.createElement("li");
   let ratingText = "";
   if (meal.rating) {
-  ratingText = " - Rating: " + meal.rating;
-}
-let restaurantText = "";
+    ratingText = " - Rating: " + meal.rating;
+  }
+  let restaurantText = "";
 
-if (meal.restaurant) {
-  restaurantText = " - " + meal.restaurant;
-}
-let notesText = "";
+  if (meal.restaurant) {
+    restaurantText = " - " + meal.restaurant;
+  }
+  let notesText = "";
 
-if (meal.notes) {
-  notesText = " - " + meal.notes;
-}
+  if (meal.notes) {
+    notesText = " - " + meal.notes;
+  }
   savedMeal.textContent =
-    meal.name +
-    " - " +
-    meal.date +
-   restaurantText +
- ratingText +
- notesText;
+    meal.name + " - " + meal.date + restaurantText + ratingText + notesText;
 
   const deleteButton = document.createElement("button");
   deleteButton.textContent = "Delete";
@@ -41,19 +38,19 @@ if (meal.notes) {
     localStorage.setItem("meals", JSON.stringify(meals));
     location.reload();
   });
-const editButton = document.createElement("button");
-editButton.textContent = "Edit";
-editButton.addEventListener("click", function () {
+  const editButton = document.createElement("button");
+  editButton.textContent = "Edit";
+  editButton.addEventListener("click", function () {
     document.querySelector("#meal-form button").textContent = "Update";
     document.getElementById("cancel-edit").hidden = false;
     editingIndex = index;
-  document.getElementById("meal-name").value = meal.name;
-  document.getElementById("meal-date").value = meal.date;
-  document.getElementById("restaurant").value = meal.restaurant;
-  document.getElementById("rating").value = meal.rating;
-  document.getElementById("notes").value = meal.notes;
-});
-savedMeal.appendChild(editButton);
+    document.getElementById("meal-name").value = meal.name;
+    document.getElementById("meal-date").value = meal.date;
+    document.getElementById("restaurant").value = meal.restaurant;
+    document.getElementById("rating").value = meal.rating;
+    document.getElementById("notes").value = meal.notes;
+  });
+  savedMeal.appendChild(editButton);
   savedMeal.appendChild(deleteButton);
   mealList.appendChild(savedMeal);
 });
@@ -78,10 +75,10 @@ form.addEventListener("submit", function (event) {
   };
 
   if (editingIndex === null) {
-  meals.push(meal);
-} else {
-  meals[editingIndex] = meal;
-}
+    meals.push(meal);
+  } else {
+    meals[editingIndex] = meal;
+  }
   localStorage.setItem("meals", JSON.stringify(meals));
   newMeal.textContent =
     mealName +
