@@ -8,10 +8,6 @@ const pool = new Pool({
   database: "food_journal",
   user: "qsy"
 });
-const meals = [
-  { name: "Pasta", date: "2026-12-01", rating: 4 },
-  { name: "Soup", date: "2026-11-30", rating: 5 }
-];
 app.use(express.json());
 app.use(express.static("."));
 app.get("/meals", async function (request, response) {
@@ -25,15 +21,20 @@ app.get("/meals", async function (request, response) {
     response.status(500).send("Could not load meals");
   }
 });
-app.get("/meals", function (request, response) {
-  response.json(meals);
-});
-app.post("/meals", function (request, response) {
+app.post("/meals", async function (request, response) {
   const meal = request.body;
-  meals.push(meal);
-  console.log(meal);
 
-  response.status(201).json(meal);
+  try {
+    const result = await pool.query(
+      "INSERT INTO meals (name, date, restaurant, rating, notes) VALUES ($1, $2, $3, $4, $5) RETURNING *",
+      [meal.name, meal.date, meal.restaurant || null, meal.rating || null, meal.notes || null]
+    );
+
+    response.status(201).json(result.rows[0]);
+  } catch (error) {
+    console.error(error);
+    response.status(500).send("Could not save meal");
+  }
 });
 app.listen(3000, function () {
   console.log("Server is running on http://localhost:3000");
