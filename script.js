@@ -3,6 +3,12 @@ const form = document.getElementById("meal-form");
 let meals = JSON.parse(localStorage.getItem("meals")) || [];
 const mealList = document.getElementById("meal-list");
 
+const emptyMessage = document.getElementById("empty-message");
+
+if (meals.length > 0) {
+  emptyMessage.hidden = true;
+}
+
 meals.forEach(function (meal, index) {
   const savedMeal = document.createElement("li");
   let ratingText = "";
