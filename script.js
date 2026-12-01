@@ -5,16 +5,27 @@ const mealList = document.getElementById("meal-list");
 
 meals.forEach(function (meal, index) {
   const savedMeal = document.createElement("li");
+  let ratingText = "";
+  if (meal.rating) {
+  ratingText = " - Rating: " + meal.rating;
+}
+let restaurantText = "";
+
+if (meal.restaurant) {
+  restaurantText = " - " + meal.restaurant;
+}
+let notesText = "";
+
+if (meal.notes) {
+  notesText = " - " + meal.notes;
+}
   savedMeal.textContent =
     meal.name +
     " - " +
     meal.date +
-    " - " +
-    meal.restaurant +
-    " - Rating: " +
-    meal.rating +
-    " - " +
-    meal.notes;
+   restaurantText +
+ ratingText +
+ notesText;
 
   const deleteButton = document.createElement("button");
   deleteButton.textContent = "Delete";
