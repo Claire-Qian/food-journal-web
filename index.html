@@ -8,41 +8,111 @@
   </head>
 
   <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/">food journal<span>.</span></a>
+        <span class="header-note">A little space for good food</span>
+      </div>
+    </header>
     <main>
-      <h1>Food Journal</h1>
-      <p>Welcome to your food journal.</p>
-      <h2>AsianFood</h2>
-      <img src="meal.JPG" alt="A plate of AsianFood" width="300" />
-      <p>Date: 30 November 2026</p>
-      <p>Restaurant: Mama Z Filipino Kitchen</p>
-      <p>Rating: 4 out of 5</p>
-      <p>Notes: I enjoyed this meal.</p>
+      <section class="intro" aria-labelledby="page-title">
+        <div class="intro-copy">
+          <p class="eyebrow">YOUR FOOD JOURNAL</p>
+          <h1 id="page-title">A table full of memories.</h1>
+          <p>Keep the meals, places, and little moments worth remembering.</p>
+          <a class="intro-link" href="#meal-form"
+            >Add a meal <span aria-hidden="true">+</span></a
+          >
+        </div>
+        <figure class="featured-meal">
+          <img src="meal.JPG" alt="A meal from Mama Z Filipino Kitchen" />
+          <figcaption>
+            <span>A MEAL TO REMEMBER</span
+            ><strong>Mama Z Filipino Kitchen</strong>
+          </figcaption>
+        </figure>
+      </section>
 
-      <h2>Add a meal</h2>
-      <form id="meal-form">
-        <label for="meal-name">Meal name:</label>
-        <input id="meal-name" name="meal-name" type="text" required />
+      <div class="journal-layout">
+        <section class="journal" aria-labelledby="journal-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">THE GOOD STUFF</p>
+              <h2 id="journal-title">Your journal</h2>
+            </div>
+            <span class="section-note">A collection of meals & moments</span>
+          </div>
+          <p id="empty-message" class="empty-message" role="status">
+            No meals yet. Add your first meal.
+          </p>
+          <ul id="meal-list"></ul>
+        </section>
 
-        <label for="meal-date">Date:</label>
-        <input id="meal-date" name="meal-date" type="date" required />
+        <section class="form-card" aria-labelledby="form-title">
+          <p class="eyebrow">MAKE A NOTE</p>
+          <h2 id="form-title">Add a meal</h2>
+          <p class="form-description">
+            A good meal deserves a little space here.
+          </p>
+          <form id="meal-form">
+            <label for="meal-name">Meal name:</label>
+            <input
+              id="meal-name"
+              name="meal-name"
+              type="text"
+              placeholder="What did you have?"
+              required
+            />
 
-        <label for="restaurant">Restaurant name:</label>
-        <input id="restaurant" name="restaurant" type="text" />
+            <label for="meal-date">Date:</label>
+            <input id="meal-date" name="meal-date" type="date" required />
 
-        <label for="rating">Rating:</label>
-        <input id="rating" name="rating" type="number" min="1" max="5" />
+            <label for="restaurant">Restaurant name:</label>
+            <input
+              id="restaurant"
+              name="restaurant"
+              type="text"
+              placeholder="Optional"
+            />
 
-        <label for="notes">Notes:</label>
-        <textarea id="notes" name="notes"></textarea>
+            <label for="rating">Rating:</label>
+            <input
+              id="rating"
+              name="rating"
+              type="number"
+              min="1"
+              max="5"
+              placeholder="1 to 5, optional"
+            />
 
-        <button type="submit">Save</button>
-        <button type="button" id="cancel-edit" hidden>Cancel</button>
-      </form>
+            <label for="notes">Notes:</label>
+            <textarea
+              id="notes"
+              name="notes"
+              rows="3"
+              placeholder="Anything you want to remember?"
+            ></textarea>
 
-      <h2>My meals</h2>
-      <p id="empty-message">No meals yet. Add your first meal above.</p>
-      <ul id="meal-list"></ul>
+            <label for="meal-image">Photo (optional):</label>
+            <input
+              id="meal-image"
+              name="meal-image"
+              type="file"
+              accept="image/jpeg,image/png,image/webp"
+              aria-describedby="image-help"
+            />
+            <p id="image-help" class="image-help">
+              JPEG, PNG or WebP, up to 5 MB. When editing, choose a new photo to
+              replace the current one.
+            </p>
+
+            <button type="submit">Save</button>
+            <button type="button" id="cancel-edit" hidden>Cancel</button>
+          </form>
+        </section>
+      </div>
     </main>
+    <footer>Made for the meals worth remembering.</footer>
     <script src="script.js"></script>
   </body>
 </html>
