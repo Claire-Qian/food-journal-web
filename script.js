@@ -1,6 +1,7 @@
 console.log("JavaScript is connected");
 const form = document.getElementById("meal-form");
 let meals = JSON.parse(localStorage.getItem("meals")) || [];
+let editingIndex = null;
 const mealList = document.getElementById("meal-list");
 
 const emptyMessage = document.getElementById("empty-message");
@@ -40,7 +41,17 @@ if (meal.notes) {
     localStorage.setItem("meals", JSON.stringify(meals));
     location.reload();
   });
-
+const editButton = document.createElement("button");
+editButton.textContent = "Edit";
+editButton.addEventListener("click", function () {
+    editingIndex = index;
+  document.getElementById("meal-name").value = meal.name;
+  document.getElementById("meal-date").value = meal.date;
+  document.getElementById("restaurant").value = meal.restaurant;
+  document.getElementById("rating").value = meal.rating;
+  document.getElementById("notes").value = meal.notes;
+});
+savedMeal.appendChild(editButton);
   savedMeal.appendChild(deleteButton);
   mealList.appendChild(savedMeal);
 });
@@ -64,7 +75,11 @@ form.addEventListener("submit", function (event) {
     notes: notes,
   };
 
+  if (editingIndex === null) {
   meals.push(meal);
+} else {
+  meals[editingIndex] = meal;
+}
   localStorage.setItem("meals", JSON.stringify(meals));
   newMeal.textContent =
     mealName +
