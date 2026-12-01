@@ -58,19 +58,19 @@ meals.forEach(function (meal, index) {
 form.addEventListener("submit", function (event) {
   event.preventDefault();
 
-const mealName = document.getElementById("meal-name").value.trim();
-if (mealName === "") {
-  alert("Please enter a meal name.");
-  document.getElementById("meal-name").focus();
-  return;
-}
+  const mealName = document.getElementById("meal-name").value.trim();
+  if (mealName === "") {
+    alert("Please enter a meal name.");
+    document.getElementById("meal-name").focus();
+    return;
+  }
   console.log(mealName);
   const mealDate = document.getElementById("meal-date").value;
   const mealList = document.getElementById("meal-list");
   const newMeal = document.createElement("li");
-  const restaurant = document.getElementById("restaurant").value;
+  const restaurant = document.getElementById("restaurant").value.trim();
   const rating = document.getElementById("rating").value;
-  const notes = document.getElementById("notes").value;
+  const notes = document.getElementById("notes").value.trim();
   const meal = {
     name: mealName,
     date: mealDate,

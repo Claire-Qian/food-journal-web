@@ -2,7 +2,7 @@
   "name": "food-journal-web",
   "private": true,
   "scripts": {
-    "format": "prettier --write index.html script.js"
+    "format": "prettier --write index.html script.js style.css"
   },
   "devDependencies": {
     "prettier": "^3.0.0"
