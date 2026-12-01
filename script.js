@@ -58,7 +58,12 @@ meals.forEach(function (meal, index) {
 form.addEventListener("submit", function (event) {
   event.preventDefault();
 
-  const mealName = document.getElementById("meal-name").value;
+const mealName = document.getElementById("meal-name").value.trim();
+if (mealName === "") {
+  alert("Please enter a meal name.");
+  document.getElementById("meal-name").focus();
+  return;
+}
   console.log(mealName);
   const mealDate = document.getElementById("meal-date").value;
   const mealList = document.getElementById("meal-list");
