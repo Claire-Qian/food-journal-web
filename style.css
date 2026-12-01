@@ -14,3 +14,14 @@ textarea {
 button {
   margin-top: 12px;
 }
+main {
+  max-width: 700px;
+  margin: 0 auto;
+}
+li {
+  margin-bottom: 12px;
+}
+img {
+  max-width: 100%;
+  height: auto;
+}
