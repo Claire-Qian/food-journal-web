@@ -107,3 +107,19 @@ cancelButton.addEventListener("click", function () {
   document.querySelector("#meal-form button").textContent = "Save";
   cancelButton.hidden = true;
 });
+fetch("/meals")
+  .then(function (response) {
+    return response.json();
+  })
+  .then(function (meals) {
+  const backendList = document.getElementById("backend-meal");
+
+  meals.forEach(function (meal) {
+    const listItem = document.createElement("li");
+    listItem.textContent =
+  meal.name + " - " + meal.date + " - Rating: " + meal.rating;
+    backendList.appendChild(listItem);
+  });
+});
+
+  
